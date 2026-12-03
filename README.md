@@ -1,4 +1,4 @@
-scratch-gui modified for use in [TurboWarp](https://turbowarp.org/)
+scratch-gui modified for use in [TurboWarp](https://turbowarp.org/), then [PenguinMod](https://dev-studio.penguinmod.com/), and later [GaiaMod](https://gaiawindwave90.github.io/GaiaMod/).
 
 ## Setup
 
