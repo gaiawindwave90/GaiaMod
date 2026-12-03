@@ -41,7 +41,7 @@ jobs:
         cache: 'pnpm'
 
     - name: Install dependencies
-      run: pnpm up && pnpm i --frozen-lockfile --shamefully-hoist --force
+      run: pnpm up && pnpm i --no-frozen-lockfile --shamefully-hoist --force
     - name: Build site
       run: NODE_ENV="production" pnpm exec webpack --bail
       
