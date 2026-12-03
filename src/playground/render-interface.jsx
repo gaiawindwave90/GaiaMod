@@ -64,6 +64,7 @@ const eraseData = async () => {
         localStorage.clear();
         indexedDB.deleteDatabase('TW_RestorePoints');
         indexedDB.deleteDatabase('TW_Backpack');
+		indexedDB.deleteDatabase('tw:theme');
         indexedDB.deleteDatabase('p4-local-settings');
         indexedDB.deleteDatabase('p4-large-assets');
         indexedDB.deleteDatabase('tw:library-favorites:extensionLibrary');
@@ -284,7 +285,7 @@ const Footer = () => (
 							</b>
 							</p>		
             <p className={styles.info}>
-                Version: 1.0.8 | <a
+                <a
                     onClick={eraseData}
                     style={{color: 'red'}}
                 >Erase data</a>
