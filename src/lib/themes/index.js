@@ -6,6 +6,10 @@ import * as accentRed from './accent/red';
 import * as accentCyan from './accent/cyan';
 import * as accentGreen from './accent/green';
 import * as accentOrange from './accent/orange';
+import * as accentLime from './accent/lime';
+import * as accentMagenta from './accent/magenta';
+import * as accentCorruptedBlue from './accent/corrupted-blue';
+import * as accentSereneBlue from './accent/indigo-blue';
 import * as accentRainbow from './accent/rainbow';
 import * as accentGaiaBlue from './accent/gaia-blue';
 
@@ -24,7 +28,11 @@ const ACCENT_CYAN = 'cyan';
 const ACCENT_GREEN = 'green';
 const ACCENT_ORANGE = 'orange';
 const ACCENT_RAINBOW = 'rainbow';
-const ACCENT_GAIABLUE = 'gaia-blue';
+const ACCENT_GAIABLUE = 'gaia';
+const ACCENT_LIME = 'lime';
+const ACCENT_SERENEBLUE = 'serene';
+const ACCENT_MAGENTA = 'magenta';
+const ACCENT_CORRUPTEDBLUE = 'corrupted';
 const ACCENT_MAP = {
     [ACCENT_PURPLE]: accentPurple,
     [ACCENT_BLUE]: accentBlue,
@@ -32,8 +40,12 @@ const ACCENT_MAP = {
     [ACCENT_CYAN]: accentCyan,
     [ACCENT_GREEN]: accentGreen,
     [ACCENT_ORANGE]: accentOrange,
-    [ACCENT_RAINBOW]: accentRainbow,
-    [ACCENT_GAIABLUE]: accentGaiaBlue
+    [ACCENT_GAIABLUE]: accentGaiaBlue,
+    [ACCENT_LIME]: accentLime,
+    [ACCENT_SERENEBLUE]: accentSereneBlue,
+    [ACCENT_MAGENTA]: accentMagenta,
+    [ACCENT_CORRUPTEDBLUE]: accentCorruptedBlue,
+    [ACCENT_RAINBOW]: accentRainbow
 };
 const ACCENT_DEFAULT = ACCENT_GAIABLUE;
 
@@ -165,7 +177,11 @@ export {
     ACCENT_GREEN,
     ACCENT_ORANGE,
     ACCENT_RAINBOW,
-    ACCENT_GAIABLUE,
+	ACCENT_GAIABLUE,
+	ACCENT_LIME,
+	ACCENT_SERENEBLUE,
+	ACCENT_MAGENTA,
+	ACCENT_CORRUPTEDBLUE,
     ACCENT_MAP,
 
     GUI_LIGHT,

@@ -102,7 +102,7 @@ import errorIcon from './tw-error.svg';
 import advancedIcon from './tw-advanced.svg';
 import settingsIcon from './icon--settings.svg';
 
-import logo from './scratch-logo.svg';
+import logo from './gaiamod-logo.png';
 import ninetiesLogo from './nineties_logo.svg';
 import catLogo from './cat_logo.svg';
 import prehistoricLogo from './prehistoric-logo.svg';
@@ -113,8 +113,6 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import {notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
-
-import SettingsStore from '../../editor-settings/settings-store-singleton';
 
 const ariaMessages = defineMessages({
     tutorials: {
@@ -1111,7 +1109,7 @@ class MenuBar extends React.Component {
                 </div>
 
                 <div className={styles.accountInfoGroup}>
-                    {SettingsStore.store.projectBlockCounter && !this.props.isPlayerOnly ? (
+                    {this.props.settingsStore.projectBlockCounter && !this.props.isPlayerOnly ? (
                         <div className={styles.menuBarItem}>
                             <span>{this.getBlockCount()}</span>
                         </div>
@@ -1181,7 +1179,7 @@ MenuBar.propTypes = {
     mode220022BC: PropTypes.bool,
     modeMenuOpen: PropTypes.bool,
     modeNow: PropTypes.bool,
-    logo: PropTypes.string,
+	logo: PropTypes.string,
     onClickAbout: PropTypes.oneOfType([
         PropTypes.func, // button mode: call this callback when the About button is clicked
         PropTypes.arrayOf( // menu mode: list of items in the About menu
@@ -1239,7 +1237,8 @@ MenuBar.propTypes = {
     configMenuOpen: PropTypes.bool,
     onOpenConfig: PropTypes.func,
     onRequestCloseConfig: PropTypes.func,
-    onClickEditorSettingsModal: PropTypes.func
+    onClickEditorSettingsModal: PropTypes.func,
+    settingsStore: PropTypes.object
 };
 
 MenuBar.defaultProps = {
@@ -1281,7 +1280,8 @@ const mapStateToProps = (state, ownProps) => {
         mode2020: isTimeTravel2020(state),
         modeNow: isTimeTravelNow(state),
 
-        configMenuOpen: configMenuOpen(state)
+        configMenuOpen: configMenuOpen(state),
+        settingsStore: state.scratchGui.settingsStore
     };
 };
 

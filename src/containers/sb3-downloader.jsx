@@ -9,6 +9,7 @@ import {showStandardAlert, showAlertWithTimeout} from '../reducers/alerts';
 import {setFileHandle} from '../reducers/tw';
 import {getIsShowingProject} from '../reducers/project-state';
 import log from '../lib/log';
+import {getShowSaveFilePicker} from '../lib/tw-file-system-access';
 
 // from sb-file-uploader-hoc.jsx
 const getProjectTitleFromFilename = fileInputFilename => {
@@ -100,15 +101,15 @@ class SB3Downloader extends React.Component {
                 suggestedName: this.props.projectFilename,
                 types: [
                     {
-                        description: 'GaiaMod Project',
-                        accept: {
-                            'application/octet-stream': '.gaia'
-                        }
-                    },
-					{
                         description: 'PenguinMod Project',
                         accept: {
                             'application/octet-stream': '.pmp'
+                        }
+                    },
+					{
+                        description: 'GaiaMod Project',
+                        accept: {
+                            'application/octet-stream': '.gaia'
                         }
                     }
                 ],
@@ -301,9 +302,7 @@ SB3Downloader.propTypes = {
 };
 SB3Downloader.defaultProps = {
     className: '',
-    showSaveFilePicker: typeof showSaveFilePicker === 'function' && !navigator.userAgent.includes('Android') ?
-        window.showSaveFilePicker.bind(window) :
-        null
+    showSaveFilePicker: getShowSaveFilePicker()
 };
 
 const mapStateToProps = state => ({

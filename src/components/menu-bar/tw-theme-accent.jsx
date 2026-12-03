@@ -15,6 +15,10 @@ ACCENT_RED,
 ACCENT_RAINBOW,
 ACCENT_CYAN,
 ACCENT_GAIABLUE,
+ACCENT_LIME,
+ACCENT_SERENEBLUE,
+ACCENT_MAGENTA,
+ACCENT_CORRUPTEDBLUE,
 ACCENT_GREEN,
 ACCENT_ORANGE,
 Theme
@@ -28,7 +32,7 @@ import styles from './settings-menu.css';
 const options = defineMessages({
     [ACCENT_RED]: {
         defaultMessage: 'Red',
-        description: 'Name of the red color scheme, used by TurboWarp.',
+        description: 'Name of the red color scheme. Matches TurboWarp\'s color.',
         id: 'tw.accent.red'
     },
     [ACCENT_ORANGE]: {
@@ -38,33 +42,53 @@ const options = defineMessages({
     },
     [ACCENT_GREEN]: {
         defaultMessage: 'Green',
-        description: 'Name of the green color scheme, used by Scratch Labs.',
+        description: 'Name of the green color scheme. Matches Scratch Labs\' color.',
         id: 'pm.gui.accent.green'
     },
     [ACCENT_CYAN]: {
         defaultMessage: 'Cyan',
-        description: 'Name of the cyan color scheme, used by PenguinMod.',
+        description: 'Name of the cyan color scheme. Matches PenguinMod\'s color.',
         id: 'pm.gui.accent.cyan'
     },
     [ACCENT_BLUE]: {
         defaultMessage: 'Blue',
-        description: 'Name of the blue color scheme. Matches Scratch before the high contrast update.',
+        description: 'Name of the blue color scheme. Matches Scratch\'s color before the high contrast update.',
         id: 'tw.accent.blue'
     },
     [ACCENT_PURPLE]: {
         defaultMessage: 'Purple',
-        description: 'Name of the purple color scheme. Matches modern Scratch.',
+        description: 'Name of the purple color scheme. Matches modern Scratch\'s color.',
         id: 'tw.accent.purple'
+    },
+	[ACCENT_GAIABLUE]: {
+        defaultMessage: 'Gaia Blue',
+        description: 'Name of the pure blue color scheme, used by GaiaMod by default.',
+        id: 'tw.accent.gaiablue'
+    },
+	[ACCENT_LIME]: {
+        defaultMessage: 'Lime',
+        description: 'Name of the lime green color scheme. Matches DinosaurMod\'s color.',
+        id: 'tw.accent.lime'
+    },
+	[ACCENT_SERENEBLUE]: {
+        defaultMessage: 'Serene Blue',
+        description: 'Name of the indigo-blue color scheme. Matches Ark IDE\'s color.',
+        id: 'tw.accent.sereneblue'
+    },
+	[ACCENT_MAGENTA]: {
+        defaultMessage: 'Magenta',
+        description: 'Name of the magenta color scheme. Matches Snail IDE\'s color.',
+        id: 'tw.accent.magenta'
+    },
+	[ACCENT_CORRUPTEDBLUE]: {
+        defaultMessage: 'Corrupted Blue',
+        description: 'Name of the greyish blue color scheme. Matches ElectraMod\'s color.',
+        id: 'tw.accent.corruptedblue'
     },
     [ACCENT_RAINBOW]: {
         defaultMessage: 'Rainbow',
         description: 'Name of color scheme that uses a rainbow.',
         id: 'tw.accent.rainbow'
-    },
-    [ACCENT_GAIABLUE]: {
-        defaultMessage: 'Gaia Blue',
-        description: 'Name of the pure blue color scheme, used by GaiaMod by default.',
-        id: 'tw.accent.gaiablue'
     }
 });
 

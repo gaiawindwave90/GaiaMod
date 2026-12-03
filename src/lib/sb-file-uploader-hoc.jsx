@@ -6,6 +6,7 @@ import {connect} from 'react-redux';
 import log from '../lib/log';
 import sharedMessages from './shared-messages';
 import {setFileHandle, setProjectError} from '../reducers/tw';
+import {getShowOpenFilePicker} from './tw-file-system-access';
 
 import {
     LoadingStates,
@@ -80,15 +81,15 @@ const SBFileUploaderHOC = function (WrappedComponent) {
                             multiple: false,
                             types: [
                                 {
-                                    description: 'GaiaMod Project',
-                                    accept: {
-                                        '*/*': ['.gaia']
-                                    }
-                                },
-								{
                                     description: 'PenguinMod Project',
                                     accept: {
                                         '*/*': ['.pmp']
+                                    }
+                                },
+								{
+                                    description: 'GaiaMod Project',
+                                    accept: {
+                                        '*/*': ['.gaia']
                                     }
                                 },
                                 {
@@ -200,7 +201,7 @@ const SBFileUploaderHOC = function (WrappedComponent) {
         getProjectTitleFromFilename (fileInputFilename) {
             if (!fileInputFilename) return '';
             // only parse title with valid scratch project extensions
-            // (.sb, .sb2, .sb3, .pmp, .gaia)
+            // (.sb, .sb2, .sb3, .pmp)
             const matches = fileInputFilename.match(/^(.*)\.(sb[23]|pmp|gaia)?$/);
             if (!matches) return '';
             return matches[1].substring(0, 100); // truncate project title to max 100 chars
@@ -303,9 +304,7 @@ const SBFileUploaderHOC = function (WrappedComponent) {
         onSetFileHandle: PropTypes.func
     };
     SBFileUploaderComponent.defaultProps = {
-        showOpenFilePicker: typeof showOpenFilePicker === 'function' && !navigator.userAgent.includes('Android') ?
-            window.showOpenFilePicker.bind(window) :
-            null
+        showOpenFilePicker: getShowOpenFilePicker()
     };
     const mapStateToProps = (state, ownProps) => {
         const loadingState = state.scratchGui.projectState.loadingState;

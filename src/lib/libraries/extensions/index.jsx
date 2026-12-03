@@ -55,31 +55,9 @@ import returnIcon from './custom/return.svg';
 import galleryIcon from './gallery/gallery.svg';
 
 import sharkpoolGalleryIcon from './sharkpool-gallery/gallery.svg';
-import gaiaGalleryIcon from './gaiamod/gallery.png';;
-import {APP_NAME} from '../../brand';
+import { EXTENSIONS_SITE, GM_EXTENSIONS_SITE } from '../../brand';
 
 export default [
-     {
-        name: (
-            <FormattedMessage
-                defaultMessage="Custom Extension"
-                description="Name of library item to load a custom extension from a remote source"
-                id="tw.customExtension.name"
-            />
-        ),
-        extensionId: 'custom_extension',
-        iconURL: customExtensionIcon,
-        description: (
-            <FormattedMessage
-                defaultMessage="Load custom extensions from URLs, files, or JavaScript source code."
-                description="Description of library item to load a custom extension from a custom source"
-                id="tw.customExtension.description"
-            />
-        ),
-        tags: ['gm'],
-        featured: true
-        // Not marked as incompatible with Scratch so that clicking on it doesn't show a prompt
-    },
     {
         name: (
             <FormattedMessage
@@ -98,7 +76,7 @@ export default [
                 id="gui.extension.music.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'sound'],
         featured: true
     },
     {
@@ -119,7 +97,7 @@ export default [
                 id="gui.extension.pen.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'graphics'],
         featured: true
     },
     {
@@ -140,7 +118,7 @@ export default [
                 id="gui.extension.videosensing.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'graphics'],
         featured: true
     },
     {
@@ -162,7 +140,7 @@ export default [
                 id="tw.extension.faceSensing.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'graphics'],
         featured: true
     },
     {
@@ -184,7 +162,7 @@ export default [
                 id="gui.extension.text2speech.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'sound'],
         featured: true,
         internetConnectionRequired: true
     },
@@ -224,7 +202,7 @@ export default [
                 id="gui.extension.makeymakey.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'hardware'],
         featured: true
     },
     {
@@ -240,7 +218,7 @@ export default [
                 id="gui.extension.microbit.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'hardware'],
         featured: true,
         disabled: false,
         bluetoothRequired: true,
@@ -271,7 +249,7 @@ export default [
                 id="gui.extension.ev3.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'hardware'],
         featured: true,
         disabled: false,
         bluetoothRequired: true,
@@ -302,7 +280,7 @@ export default [
                 id="gui.extension.boost.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'hardware'],
         featured: true,
         disabled: false,
         bluetoothRequired: true,
@@ -334,7 +312,7 @@ export default [
                 id="gui.extension.wedo2.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'hardware'],
         featured: true,
         disabled: false,
         bluetoothRequired: true,
@@ -366,7 +344,7 @@ export default [
                 id="gui.extension.gdxfor.description"
             />
         ),
-        tags: ['scratch'],
+        tags: ['scratch', 'hardware'],
         featured: true,
         disabled: false,
         bluetoothRequired: true,
@@ -384,8 +362,108 @@ export default [
         ),
         helpLink: 'https://scratch.mit.edu/vernier'
     },
-	//PenguinMod!
-	{
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Custom Extension"
+                description="Name of library item to load a custom extension from a remote source"
+                id="tw.customExtension.name"
+            />
+        ),
+        extensionId: 'custom_extension',
+        iconURL: customExtensionIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Load custom extensions from URLs, files, or JavaScript source code."
+                description="Description of library item to load a custom extension from a custom source"
+                id="tw.customExtension.description"
+            />
+        ),
+        tags: [],
+        featured: true
+    }
+];
+
+export const galleryLoading = {
+    name: (
+        <FormattedMessage
+            defaultMessage="{APP_NAME} Extension Gallery"
+            description="Name of extensions.turbowarp.org in extension library"
+            id="tw.extensionGallery.name"
+            values={{
+                APP_NAME: 'TurboWarp'
+            }}
+        />
+    ),
+    href: 'https://extensions.turbowarp.org/',
+    extensionId: '',
+    iconURL: galleryIcon,
+    description: (
+        <FormattedMessage
+            // eslint-disable-next-line max-len
+            defaultMessage="Loading extension gallery..."
+            description="Appears while loading extension list from the custom extension gallery"
+            id="tw.extensionGallery.loading"
+        />
+    ),
+    tags: ['tw', 'library'],
+    featured: true
+};
+
+export const galleryMore = {
+    name: (
+        <FormattedMessage
+            defaultMessage="{APP_NAME} Extension Gallery"
+            description="Name of extensions.turbowarp.org in extension library"
+            id="tw.extensionGallery.name"
+            values={{
+                APP_NAME: 'TurboWarp'
+            }}
+        />
+    ),
+    href: 'https://extensions.turbowarp.org/',
+    extensionId: '',
+    iconURL: galleryIcon,
+    description: (
+        <FormattedMessage
+            // eslint-disable-next-line max-len
+            defaultMessage="Learn more about extensions at extensions.turbowarp.org."
+            description="Appears after the extension list from the gallery was loaded successfully"
+            id="tw.extensionGallery.more"
+        />
+    ),
+    tags: ['tw', 'library'],
+    featured: true
+};
+
+export const galleryError = {
+    name: (
+        <FormattedMessage
+            defaultMessage="{APP_NAME} Extension Gallery"
+            description="Name of extensions.turbowarp.org in extension library"
+            id="tw.extensionGallery.name"
+            values={{
+                APP_NAME: 'TurboWarp'
+            }}
+        />
+    ),
+    href: 'https://extensions.turbowarp.org/',
+    extensionId: '',
+    iconURL: galleryIcon,
+    description: (
+        <FormattedMessage
+            // eslint-disable-next-line max-len
+            defaultMessage="Error loading extension gallery. Visit extensions.turbowarp.org to find more extensions."
+            description="Appears when an error occurred loading extension list from the custom extension gallery"
+            id="tw.extensionGallery.error"
+        />
+    ),
+    tags: ['tw', 'library'],
+    featured: true
+};
+
+export const penguinmodGallery = [
+    {
         name: (
             <FormattedMessage
                 defaultMessage="Motion Expansion"
@@ -402,8 +480,7 @@ export default [
                 id="pm.gui.extension.pmMotionExpansion.description"
             />
         ),
-        tags: ['pm', 'expansion'],
-        featured: true
+        tags: ['pm', 'expansion']
     },
     {
         name: (
@@ -422,8 +499,7 @@ export default [
                 id="pm.gui.extension.pmEventsExpansion.description"
             />
         ),
-        tags: ['pm', 'expansion'],
-        featured: true
+        tags: ['pm', 'expansion']
     },
     {
         name: (
@@ -442,8 +518,7 @@ export default [
                 id="pm.gui.extension.pmControlsExpansion.description"
             />
         ),
-        tags: ['pm', 'expansion'],
-        featured: true
+        tags: ['pm', 'expansion']
     },
     {
         name: (
@@ -462,8 +537,7 @@ export default [
                 id="pm.gui.extension.pmSensingExpansion.description"
             />
         ),
-        tags: ['pm', 'expansion', 'hardware', 'internet'],
-        featured: true
+        tags: ['pm', 'expansion', 'hardware', 'internet']
     },
     {
         name: (
@@ -477,13 +551,31 @@ export default [
         iconURL: require('../extensions/penguinmod/pmOperatorsExpansion.svg'),
         description: (
             <FormattedMessage
-                defaultMessage="More operators like nand, nor, character code to character, reading multiple lined text line by line, etc."
+                defaultMessage="More operators like nand, coalescion, typeof, etc."
                 description="Description for the pmOperatorsExpansion extension"
                 id="pm.gui.extension.pmOperatorsExpansion.description"
             />
         ),
-        tags: ['pm', 'expansion', 'math'],
-        featured: true
+        tags: ['pm', 'expansion', 'math']
+    },
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="Strings Expansion"
+                description="Name for the pmStringsExpansion extension"
+                id="pm.gui.extension.pmStringsExpansion.name"
+            />
+        ),
+        extensionId: 'pmStringsExpansion',
+        iconURL: require('../extensions/penguinmod/pmStringsExpansion.svg'),
+        description: (
+            <FormattedMessage
+                defaultMessage="More blocks related to string operations such as reversing or replacing."
+                description="Description for the pmStringsExpansion extension"
+                id="pm.gui.extension.pmStringsExpansion.description"
+            />
+        ),
+        tags: ['pm', 'expansion']
     },
     {
         name: (
@@ -502,8 +594,7 @@ export default [
                 id="pm.gui.extension.jwArray.description"
             />
         ),
-        tags: ['pm', 'data', 'type'],
-        featured: true
+        tags: ['pm', 'data', 'type']
     },
     {
         name: (
@@ -522,8 +613,7 @@ export default [
                 id="pm.gui.extension.jwInt.description"
             />
         ),
-        tags: ['pm', 'math', 'type'],
-        featured: true
+        tags: ['pm', 'math', 'type']
     },
     {
         name: (
@@ -533,7 +623,6 @@ export default [
                 id="pm.gui.extension.dogeiscutObject.name"
             />
         ),
-        credits: ['DogeisCut'],
         extensionId: 'dogeiscutObject',
         iconURL: require('../extensions/penguinmod/dogeiscutObject.svg'),
         description: (
@@ -543,8 +632,7 @@ export default [
                 id="pm.gui.extension.dogeiscutObject.description"
             />
         ),
-        tags: ['pm', 'data', 'type'],
-        featured: true
+        tags: ['pm', 'data', 'type']
     },
     {
         name: (
@@ -563,8 +651,7 @@ export default [
                 id="pm.gui.extension.SPjavascriptV2.description"
             />
         ),
-        tags: ['pm', 'language'],
-        featured: true
+        tags: ['pm', 'language']
     },
     {
         name: (
@@ -583,8 +670,7 @@ export default [
                 id="pm.gui.extension.jwXML.description"
             />
         ),
-        tags: ['pm', 'data', 'type'],
-        featured: true
+        tags: ['pm', 'data', 'type']
     },
     {
         name: (
@@ -603,8 +689,7 @@ export default [
                 id="pm.gui.extension.jwClass.description"
             />
         ),
-        tags: ['pm', 'type'],
-        featured: true
+        tags: ['pm', 'type']
     },
     {
         name: (
@@ -623,8 +708,7 @@ export default [
                 id="pm.gui.extension.jwNum.description"
             />
         ),
-        tags: ['pm', 'math', 'type'],
-        featured: true
+        tags: ['pm', 'math', 'type']
     },
     {
         name: (
@@ -644,8 +728,7 @@ export default [
                 id="pm.gui.extension.jgTween.description"
             />
         ),
-        tags: ['pm', 'math'],
-        featured: true
+        tags: ['pm', 'math']
     },
     {
         name: (
@@ -664,8 +747,7 @@ export default [
                 id="pm.gui.extension.jwPromise.description"
             />
         ),
-        tags: ['pm', 'type'],
-        featured: true
+        tags: ['pm', 'type']
     },
     {
         name: (
@@ -684,8 +766,7 @@ export default [
                 id="pm.gui.extension.jwDebugger.description"
             />
         ),
-        tags: ['pm'],
-        featured: true
+        tags: ['pm']
     },
     {
         name: (
@@ -705,7 +786,6 @@ export default [
             />
         ),
         tags: ['pm', 'data'],
-        featured: true,
         internetConnectionRequired: true
     },
     {
@@ -725,8 +805,7 @@ export default [
                 id="pm.gui.extension.jwVector.description"
             />
         ),
-        tags: ['pm', 'math', 'type'],
-        featured: true
+        tags: ['pm', 'math', 'type']
     },
     {
         name: (
@@ -746,8 +825,7 @@ export default [
             />
         ),
         tags: ['pm', 'internet'],
-        internetConnectionRequired: true,
-        featured: true
+        internetConnectionRequired: true
     },
     {
         name: (
@@ -766,8 +844,7 @@ export default [
                 id="pm.gui.extension.jwScope.description"
             />
         ),
-        tags: ['pm'],
-        featured: true
+        tags: ['pm']
     },
     {
         name: (
@@ -786,8 +863,7 @@ export default [
                 id="pm.gui.extension.jwCamera.description"
             />
         ),
-        tags: ['pm', 'graphics', 'type'],
-        featured: true
+        tags: ['pm', 'graphics', 'type']
     },
     {
         name: (
@@ -806,8 +882,7 @@ export default [
                 id="pm.gui.extension.tempVars.description"
             />
         ),
-        tags: ['pm'],
-        featured: true
+        tags: ['pm']
     },
     {
         name: (
@@ -826,8 +901,7 @@ export default [
                 id="pm.gui.extension.jwTargets.description"
             />
         ),
-        tags: ['pm', 'type'],
-        featured: true
+        tags: ['pm', 'type']
     },
     {
         name: (
@@ -846,8 +920,7 @@ export default [
                 id="pm.gui.extension.SPspeechBubbles.description"
             />
         ),
-        tags: ['pm', 'graphics', 'expansion'],
-        featured: true
+        tags: ['pm', 'graphics', 'expansion']
     },
     {
         name: (
@@ -866,8 +939,7 @@ export default [
                 id="pm.gui.extension.jwPointer.description"
             />
         ),
-        tags: ['pm', 'data', 'type'],
-        featured: true
+        tags: ['pm', 'data', 'type']
     },
     {
         name: (
@@ -886,10 +958,9 @@ export default [
                 id="pm.gui.extension.jwPolygon.description"
             />
         ),
-        tags: ['pm', 'math', 'type'],
-        featured: true
+        tags: ['pm', 'math', 'type']
     },
-	{
+    {
         name: (
             <FormattedMessage
                 defaultMessage="Regular Expressions"
@@ -906,8 +977,7 @@ export default [
                 id="pm.gui.extension.dogeiscutRegularExpressions.description"
             />
         ),
-        tags: ['pm', 'type'],
-        featured: true
+        tags: ['pm', 'type']
     },
     {
         name: (
@@ -926,8 +996,7 @@ export default [
                 id="pm.gui.extension.jgExtendedAudio.description"
             />
         ),
-        tags: ['pm', 'sound'],
-        featured: true
+        tags: ['pm', 'sound']
     },
     {
         name: (
@@ -946,8 +1015,7 @@ export default [
                 id="pm.gui.extension.jwColor.description"
             />
         ),
-        tags: ['pm', 'graphics', 'type'],
-        featured: true
+        tags: ['pm', 'graphics', 'type']
     },
     {
         name: (
@@ -966,8 +1034,7 @@ export default [
                 id="pm.gui.extension.jwLambda.description"
             />
         ),
-        tags: ['pm', 'type'],
-        featured: true
+        tags: ['pm', 'type']
     },
     {
         name: (
@@ -986,8 +1053,7 @@ export default [
                 id="pm.gui.extension.jwProto.description"
             />
         ),
-        tags: ['pm'],
-        featured: true
+        tags: ['pm']
     },
     {
         name: (
@@ -1007,96 +1073,81 @@ export default [
             />
         ),
         tags: ['pm', 'data', 'internet'],
-        internetConnectionRequired: true,
-        featured: true
-    },
-	//
-{
-	name: (
-        <FormattedMessage
-            defaultMessage="SharkPool's Extension Gallery"
-            description="Name of sharkpools-extensions.vercel.app/ in extension library"
-            id="pm.sharkpoolGallery.name"
-        />
-    ),
-    href: 'https://sharkpools-extensions.vercel.app',
-    extensionId: 'sharkpool-gallery',
-    iconURL: sharkpoolGalleryIcon,
-    description: (
-        <FormattedMessage
-            // eslint-disable-next-line max-len
-            defaultMessage="Extensions created by SharkPool & other contributors. Click on an extension to add it to your project."
-            description="Name for the sharkpoolGallery gallery"
-            id="pm.sharkpoolGallery.more"
-        />
-    ),
-    tags: ['sharkpool', 'library'],
-    featured: true
-   },
-	//
+        internetConnectionRequired: true
+    }
+]
+
+export const penguinmodGalleryExtra = [
     {
         name: (
             <FormattedMessage
-                defaultMessage="TurboWarp Blocks"
-                description="Name of the strange 'TurboWarp Blocks' extension"
-                id="tw.twExtension.name"
+                defaultMessage="PenguinMod Extension Gallery"
+                description="Name of extensions.turbowarp.org in extension library"
+                id="pm.extraExtensionGallery.name"
                 values={{
-                    APP_NAME
+                    APP_NAME: 'PenguinMod'
                 }}
             />
         ),
-        extensionId: 'tw',
-        iconURL: twIcon,
+        href: EXTENSIONS_SITE,
+        extensionId: '',
+        iconURL: require('../extensions/gallery/pm-gallery.svg'),
         description: (
             <FormattedMessage
-                defaultMessage="Weird new blocks. Replaced by sensing category in blocks."
-                description="Description of the strange 'TurboWarp Blocks' extension"
-                id="tw.twExtension.description"
+                defaultMessage="See some user-submitted extensions at extensions.penguinmod.com"
+                description="Description for the PenguinMod extra extension gallery"
+                id="pm.gui.extension.extraGallery.description"
             />
         ),
-        incompatibleWithScratch: true,
-        tags: ['tw'],
+        tags: ['pm', 'library'],
+        featured: true
+    },
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="SharkPool's Extension Gallery"
+                description="Name of sharkpools-extensions.vercel.app/ in extension library"
+                id="pm.gui.extension.sharkpoolGallery.name"
+            />
+        ),
+        href: 'https://sharkpools-extensions.vercel.app/?originPM=true',
+        extensionId: '',
+        iconURL: sharkpoolGalleryIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Extensions created by SharkPool & other contributors. Click on an extension to add it to your project."
+                description="Description for the sharkpoolGallery gallery"
+                id="pm.gui.extension.sharkpoolGallery.description"
+            />
+        ),
+        tags: ['sp', 'library'],
         featured: true
     }
-];
+]
 
-const gallerySourceDisplay = {
-    gaiamod: {
-        name: 'GaiaMod Extension Gallery',
-        href: 'https://gaiawindwave90.github.io/gm-extensions/',
-        iconURL: gaiaGalleryIcon,
-        tag: 'gm'
-    },
-    turbowarp: {
-        name: 'TurboWarp Extension Gallery',
-        href: 'https://extensions.turbowarp.org/',
-        iconURL: galleryIcon,
-        tag: 'tw'
-    }
-};
-
-const createGalleryStatusItem = (sourceId, description) => {
-    const source = gallerySourceDisplay[sourceId];
-    return {
-        name: source.name,
-        href: source.href,
-        extensionId: `gallery_${sourceId}`,
-        iconURL: source.iconURL,
-        description,
-        tags: [source.tag],
+export const gaiamodGalleryExtra = [
+    {
+        name: (
+            <FormattedMessage
+                defaultMessage="{APP_NAME} Extension Gallery"
+                description="Name of extensions.turbowarp.org in extension library"
+                id="gm.gmExtensionGallery.name"
+                values={{
+                    APP_NAME: 'GaiaMod'
+                }}
+            />
+        ),
+        href: GM_EXTENSIONS_SITE,
+        extensionId: '',
+        iconURL: require('../extensions/gallery/gm-gallery.png'),
+        description: (
+            <FormattedMessage
+                defaultMessage="See some user-submitted extensions at gaiawindwave90.github.io/gm-extensions"
+                description="Description for the GaiaMod extension gallery"
+                id="pm.gui.extension.gmGallery.description"
+            />
+        ),
+        tags: ['gaia', 'library'],
         featured: true
-    };
-};
-
-export const galleryStatusItems = {
-	gaiamod: {
-        loading: createGalleryStatusItem('gaiamod', 'Loading GaiaMod extension gallery...'),
-        more: createGalleryStatusItem('gaiamod', 'Learn more about extensions at gaiawindwave90.github.io/gm-extensions.'),
-        error: createGalleryStatusItem('gaiamod', 'Error loading GaiaMod extension gallery. Visit gaiawindwave90.github.io/gm-extensions to find more extensions.')
-    },
-    turbowarp: {
-        loading: createGalleryStatusItem('turbowarp', 'Loading TurboWarp extension gallery...'),
-        more: createGalleryStatusItem('turbowarp', 'Learn more about extensions at extensions.turbowarp.org.'),
-        error: createGalleryStatusItem('turbowarp', 'Error loading TurboWarp extension gallery. Visit extensions.turbowarp.org to find more extensions.')
     }
-};
+]

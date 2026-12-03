@@ -279,6 +279,8 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
                     </shadow>
                 </value>
             </block>
+            ${blockSeparator}
+            <block type="looks_backdrops" />
         ` : `
             <block id="${targetId}_switchcostumeto" type="looks_switchcostumeto">
                 <value name="COSTUME">
@@ -309,6 +311,9 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
                     </shadow>
                 </value>
             </block>
+            ${blockSeparator}
+            <block type="looks_costume" />
+            <block type="looks_backdrops" />
             ${blockSeparator}
             <block type="looks_changesizeby">
                 <value name="CHANGE">
@@ -526,6 +531,8 @@ const sound = function (isInitialSetup, isStage, targetId, soundName, colour) {
                 </shadow>
             </value>
         </block>
+        ${blockSeparator}
+        <block type="sound_sounds_menu" />
         ${categorySeparator}
     </category>
     `;
@@ -575,6 +582,7 @@ const events = function (isInitialSetup, isStage, targetId, colour) {
               <shadow type="event_broadcast_menu"></shadow>
             </value>
         </block>
+        <block type="event_broadcast_menu" />
         ${categorySeparator}
     </category>
     `;
@@ -924,13 +932,14 @@ const sensing = function (isInitialSetup, isStage, targetId, colour) {
                 <shadow type="text" />
             </value>
         </block>
+        <block type="sensing_sprites" />
         ${blockSeparator}
         <block id="current" type="sensing_current"/>
         <block type="sensing_dayssince2000"/>
         ${blockSeparator}
         <block type="sensing_username"/>
-        <block id="online" type="sensing_online"/>
         <block type="sensing_loggedin"/>
+        <block id="online" type="sensing_online"/>
         ${categorySeparator}
     </category>
     `;
@@ -945,74 +954,49 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
         id="operators"
         colour="${colour}"
         secondaryColour="#00000044">
-        <block type="operator_expandableMath">
+        <block type="operator_add_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="NUM1">
-                <shadow type="math_number">
-                    <field name="NUM">1</field>
-                </shadow>
+            <value name="EXPANDABLE.1.NUM">
+                <shadow type="math_number" />
             </value>
-            <field name="OP2">+</field>
-            <value name="NUM2">
-                <shadow type="math_number">
-                    <field name="NUM">2</field>
-                </shadow>
+            <value name="EXPANDABLE.2.NUM">
+                <shadow type="math_number" />
             </value>
         </block>
-        <block type="operator_expandableMath">
+        <block type="operator_subtract_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="NUM1">
-                <shadow type="math_number">
-                    <field name="NUM">1</field>
-                </shadow>
+            <value name="EXPANDABLE.1.NUM">
+                <shadow type="math_number" />
             </value>
-            <field name="OP2">-</field>
-            <value name="NUM2">
-                <shadow type="math_number">
-                    <field name="NUM">2</field>
-                </shadow>
+            <value name="EXPANDABLE.2.NUM">
+                <shadow type="math_number" />
             </value>
         </block>
-        <block type="operator_expandableMath">
+        <block type="operator_multiply_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="NUM1">
-                <shadow type="math_number">
-                    <field name="NUM">1</field>
-                </shadow>
+            <value name="EXPANDABLE.1.NUM">
+                <shadow type="math_number" />
             </value>
-            <field name="OP2">*</field>
-            <value name="NUM2">
-                <shadow type="math_number">
-                    <field name="NUM">2</field>
-                </shadow>
+            <value name="EXPANDABLE.2.NUM">
+                <shadow type="math_number" />
             </value>
         </block>
-        <block type="operator_expandableMath">
+        <block type="operator_divide_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="NUM1">
-                <shadow type="math_number">
-                    <field name="NUM">1</field>
-                </shadow>
+            <value name="EXPANDABLE.1.NUM">
+                <shadow type="math_number" />
             </value>
-            <field name="OP2">/</field>
-            <value name="NUM2">
-                <shadow type="math_number">
-                    <field name="NUM">2</field>
-                </shadow>
+            <value name="EXPANDABLE.2.NUM">
+                <shadow type="math_number" />
             </value>
         </block>
-        <block type="operator_expandableMath">
+        <block type="operator_power_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="NUM1">
-                <shadow type="math_number">
-                    <field name="NUM">1</field>
-                </shadow>
+            <value name="EXPANDABLE.1.NUM">
+                <shadow type="math_number" />
             </value>
-            <field name="OP2">^</field>
-            <value name="NUM2">
-                <shadow type="math_number">
-                    <field name="NUM">2</field>
-                </shadow>
+            <value name="EXPANDABLE.2.NUM">
+                <shadow type="math_number" />
             </value>
         </block>
         ${blockSeparator}
@@ -1136,16 +1120,6 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
                 </shadow>
             </value>
         </block>
-        <block type="operator_expandableCompare">
-            <field name="EXPANDABLE">2</field>
-            <value name="INPUT1">
-                <shadow type="text" />
-            </value>
-            <field name="OP2">e</field>
-            <value name="INPUT2">
-                <shadow type="text" />
-            </value>
-        </block>
         ${blockSeparator}
         <block type="operator_checkboxBoolean">
             <field name="CHECKBOX">TRUE</field>
@@ -1154,33 +1128,30 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
             <field name="CHECKBOX">FALSE</field>
         </block>
         ${blockSeparator}
-        <block type="operator_expandableBool">
+        <block type="operator_and_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="BOOL1">
+            <value name="EXPANDABLE.1.OPERAND">
                 <shadow type="checkbox" />
             </value>
-            <field name="OP2">a</field>
-            <value name="BOOL2">
+            <value name="EXPANDABLE.2.OPERAND">
                 <shadow type="checkbox" />
             </value>
         </block>
-        <block type="operator_expandableBool">
+        <block type="operator_or_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="BOOL1">
+            <value name="EXPANDABLE.1.OPERAND">
                 <shadow type="checkbox" />
             </value>
-            <field name="OP2">o</field>
-            <value name="BOOL2">
+            <value name="EXPANDABLE.2.OPERAND">
                 <shadow type="checkbox" />
             </value>
         </block>
-        <block type="operator_expandableBool">
+        <block type="operator_xor_expandable">
             <field name="EXPANDABLE">2</field>
-            <value name="BOOL1">
+            <value name="EXPANDABLE.1.OPERAND">
                 <shadow type="checkbox" />
             </value>
-            <field name="OP2">x</field>
-            <value name="BOOL2">
+            <value name="EXPANDABLE.2.OPERAND">
                 <shadow type="checkbox" />
             </value>
         </block>
@@ -1229,6 +1200,7 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
                 </shadow>
             </value>
         </block>
+        <block type="operator_constant" />
         ${blockSeparator}
         <block type="operator_distanceTo">
             <value name="x1">
@@ -1318,6 +1290,18 @@ const _strings = function() {
             <value name="INPUT2">
                 <shadow type="text">
                     <field name="TEXT">${banana}</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="operator_repeat">
+            <value name="TEXT">
+                <shadow type="text">
+                    <field name="TEXT">${apple}</field>
+                </shadow>
+            </value>
+            <value name="TIMES">
+                <shadow type="math_whole_number">
+                    <field name="NUM">3</field>
                 </shadow>
             </value>
         </block>
@@ -1464,6 +1448,13 @@ const _strings = function() {
             <value name="TEXT">
                 <shadow type="text">
                     <field name="TEXT">${apple}\n${banana}</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="operator_trim">
+            <value name="TEXT">
+                <shadow type="text">
+                    <field name="TEXT">   ${apple}   </field>
                 </shadow>
             </value>
         </block>
@@ -1629,6 +1620,7 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
 
     const mergeOperators = SettingsStore.store.mergeOperators;
     const pinsEnabled = SettingsStore.store.blockPinning;
+    const hideLists = SettingsStore.store.hideLists;
     const everything = [
         xmlOpen,
         pinsEnabled ? pinsXML : '', pinsEnabled ? gap : '',
@@ -1641,7 +1633,7 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
         operatorsXML, gap,
         mergeOperators ? '' : stringsXML, mergeOperators ? '' : gap,
         variablesXML, gap,
-        listsXML, gap,
+        hideLists ? '' : listsXML, hideLists ? '' : gap,
         myBlocksXML
     ];
 
@@ -1650,7 +1642,7 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
     }
 
     for (const extensionCategory of categoriesXML) {
-        everything.push(gap, extensionCategory.xml);
+        everything.push(gap, extensionCategory.xml.replace('colour="undefined"', `colour="${colors.pen}"`));
     }
 
     everything.push(xmlClose);

@@ -8,7 +8,7 @@ const guiColors = {
     'ui-modal-overlay': '#080808aa',
     'ui-modal-background': '#000000',
     'ui-modal-foreground': '#eeeeee',
-    'ui-modal-header-background': '#101010',
+    'ui-modal-header-background': 'var(--menu-bar-background)',
     'ui-modal-header-foreground': '#ffffff',
 
     'ui-white': '#000000',
@@ -18,9 +18,7 @@ const guiColors = {
     'text-primary': '#eeeeee',
     'text-primary-transparent': 'hsla(0, 0%, 93%, 0.5)',
 
-    'menu-bar-background': 'var(--looks-secondary)',
-    'menu-bar-background-image': 'none',
-    'menu-bar-foreground': '#ffffff',
+    'menu-bar-background': 'var(--looks-secondary-dark)',
 
     'assets-background': 'var(--ui-primary)',
 

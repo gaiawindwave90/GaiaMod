@@ -42,6 +42,10 @@ const base = {
         disableHostCheck: true,
         compress: true,
         port: process.env.PORT || 8601,
+        headers: {
+            // Enable SharedArrayBuffer
+            'Document-Isolation-Policy': 'isolate-and-credentialless'
+        },
         // allows ROUTING_STYLE=wildcard to work properly
         historyApiFallback: {
             rewrites: [
@@ -165,6 +169,7 @@ module.exports = [
     // to run editor examples
     defaultsDeep({}, base, {
         entry: {
+            "popout-scaffold": "./src/playground/popout-scaffold.js",
             editor: "./src/playground/editor.jsx",
             player: "./src/playground/player.jsx",
             fullscreen: "./src/playground/fullscreen.jsx",
@@ -210,6 +215,13 @@ module.exports = [
                 "process.env.ENABLE_WINDCHIMES": JSON.stringify(
                     process.env.ENABLE_WINDCHIMES || "",
                 ),
+            }),
+            new HtmlWebpackPlugin({
+                chunks: ["popout-scaffold"],
+                template: "src/playground/popout-scaffold.ejs",
+                filename: "popout-scaffold.html",
+                title: `${APP_NAME} - Popout Stage`,
+                ...htmlWebpackPluginCommon,
             }),
             new HtmlWebpackPlugin({
                 chunks: ["editor"],
